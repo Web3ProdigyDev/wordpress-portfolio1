@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── WordPress content typography ───────────────────────────────────────────
+   WordPress renders post content as HTML. These styles make it look good
+   in your dark Next.js theme. Target .wp-content (applied in [slug]/page.tsx)
+*/
+.wp-content {
+  @apply text-zinc-300 leading-relaxed text-lg;
+}
+
+.wp-content h2 {
+  @apply text-2xl font-bold text-white mt-12 mb-4;
+}
+
+.wp-content h3 {
+  @apply text-xl font-bold text-white mt-8 mb-3;
+}
+
+.wp-content p {
+  @apply mb-6;
+}
+
+.wp-content a {
+  @apply text-[#14F195] underline underline-offset-4 hover:text-white transition-colors;
+}
+
+.wp-content ul {
+  @apply list-disc list-inside mb-6 space-y-2 text-zinc-400;
+}
+
+.wp-content ol {
+  @apply list-decimal list-inside mb-6 space-y-2 text-zinc-400;
+}
+
+.wp-content blockquote {
+  @apply border-l-4 border-[#14F195] pl-6 my-8 text-zinc-400 italic;
+}
+
+.wp-content pre {
+  @apply bg-zinc-900 border border-zinc-700 rounded-xl p-6 overflow-x-auto my-8;
+}
+
+.wp-content code {
+  @apply font-mono text-sm text-[#14F195] bg-zinc-900/50 px-1.5 py-0.5 rounded;
+}
+
+.wp-content pre code {
+  @apply bg-transparent text-zinc-300 p-0;
+}
+
+.wp-content img {
+  @apply rounded-xl w-full my-8;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+/* ── Extra animations ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
